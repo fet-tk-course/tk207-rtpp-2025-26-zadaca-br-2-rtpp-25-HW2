@@ -1,13 +1,14 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/wxDq4rbD)
 # Zadaća 2 - REST API aplikacija
 
 ## O projektu
-
-[Ovdje ukratko opišite domenu vaše aplikacije i njenu svrhu]
+Turistička agencija
+Aplikacija služi za digitalnu evidenciju turističkih aranžmana i upravljanje rezervacijama klijenata. Sistem omogućava potpunu CRUD funkcionalnost nad podacima o putovanjima i klijentima, pružajući agenciji centralizovan pregled ponude i prodaje.
 
 ## Tim
 
-- **Student A**: [Ime Prezime] - resurs: `/resursi_a`
-- **Student B**: [Ime Prezime] - resurs: `/resursi_b`
+- **Student A**: Edin Hodžić - resurs: `/resursi_a`
+- **Student B**: Elma Čandić - resurs: `/resursi_b`
 
 ## Instalacija i pokretanje
 
@@ -87,4 +88,13 @@ curl -X POST "http://localhost:8000/resursi_a" \
 
 ## Napomene
 
-[Dodatne napomene specifične za vašu implementaciju]
+Validator: U model BookingCreate dodani su  validatori koristeći @field_validator. Validacija osigurava da customer_full_name ne može biti prazan string i da number_of_travelers mora biti broj veći od 0.
+{
+  "ukupno_rezervacija": 5,
+  "ukupna_zarada": 4650.75
+}
+Provjera duplikata : Unutar POST endpointa za kreiranje rezervacije dodana je logiks koja pretražuje bazu.
+Dodan je novi endpoint /bookings/zad2 koji koristi GET metodu.
+Ruta je definisana prije rute /{id} jer poslije nije moguce.
+Zadatak 2: Napravila smo rutu /bookings/zad2 .
+Redoslijed u kodu: Stavila sam ga iznad rute /{id} kako bi radilo.
