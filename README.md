@@ -1,13 +1,14 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/wxDq4rbD)
 # Zadaća 2 - REST API aplikacija
 
 ## O projektu
 
-[Ovdje ukratko opišite domenu vaše aplikacije i njenu svrhu]
+Kao domenu naše aplikacije odabrali smo muzičku industriju. S obzirom na to da u toj domeni imamo raznolike mogućnosti za kreiranje potrebnih endpointa, odlučili smo analizirati relaciju albumi/pjesme. Student A se bavi albumima, dok se student B bavi pjesmama.
 
 ## Tim
 
-- **Student A**: [Ime Prezime] - resurs: `/resursi_a`
-- **Student B**: [Ime Prezime] - resurs: `/resursi_b`
+- **Student A**: Tahira Zukić - resurs: `/Albumi`
+- **Student B**: Ehlimana Beganović - resurs: `/songs`
 
 ## Instalacija i pokretanje
 
@@ -47,16 +48,16 @@ uvicorn main:app --reload
 
 ## API Endpointi
 
-### Resurs A: `/resursi_a`
+### Resurs A: `/Albumi`
 
 | Metoda | Ruta | Opis |
 |--------|------|------|
-| GET | `/resursi_a` | Lista svih resursa (sa query filterom) |
-| GET | `/resursi_a/{id}` | Dohvatanje resursa po ID-u |
-| POST | `/resursi_a` | Kreiranje novog resursa |
-| PUT | `/resursi_a/{id}` | Potpuna zamjena resursa |
-| PATCH | `/resursi_a/{id}` | Djelimično ažuriranje resursa |
-| DELETE | `/resursi_a/{id}` | Brisanje resursa |
+| GET | `/Albumi` | Lista svih resursa (sa query filterom) |
+| GET | `/Albumi/{id}` | Dohvatanje resursa po ID-u |
+| POST | `/Albumi` | Kreiranje novog resursa |
+| PUT | `/Albumi/{id}` | Potpuna zamjena resursa |
+| PATCH | `/Albumi/{id}` | Djelimično ažuriranje resursa |
+| DELETE | `/Albumi/{id}` | Brisanje resursa |
 
 **Primjer zahtjeva:**
 ```bash
@@ -66,25 +67,37 @@ curl -X POST "http://localhost:8000/resursi_a" \
   -d '{"polje1": "vrijednost", "polje2": 123}'
 ```
 
-### Resurs B: `/resursi_b`
+### Resurs B: `/songs`
 
-[Analogno kao za Resurs A]
+| Metoda | Ruta | Opis |
+|--------|------|------|
+| GET | `/songs` | Lista svih pjesama |
+| GET | `/songs/{song_id}` | Dohvatanje pjesme po ID-u |
+| POST | `/songs` | Kreiranje nove pjesme |
+| PUT | `/songs/{song_id}` | Potpuna zamjena pjesama |
+| PATCH | `/songs/{song_id}` | Djelimično ažuriranje podataka o pjesmi |
+| DELETE | `/songs/{song_id}` | Brisanje pjesme |
 
 ## Korištenje AI alata
 
-### Alat: [GitHub Copilot / ChatGPT / ...]
-**Model:** [GPT-4, Copilot model, ...]
+### Alat: Google Gemini AI, GitHub Copilot
+**Model:** 
 
 **Primjer 1:**
-- **Prompt:** [Npr. "Kreiraj SQLModel klasu za entitet Knjiga sa poljima naslov, autor, godina, isbn"]
-- **Kako je pomoglo:** [Opis]
-- **Prilagodbe:** [Da li ste morali prilagoditi generisani kod]
+- **Prompt:** Potrebno implementirati GET endpoint sa query parametrima. Prilažem ti kod i na osnovu njega mi daj prijedlog kako da poboljšam isti, bez pisanja if statementa za svaki zahtjev, uključujući edge cases.
+- **Kako je pomoglo:** Unaprijedilo je moj moj kod. Kod izgleda elegantnije i razumljiv je za čitanje. Nema if statementa, koji jesu korisni za čitanje i razumijevanje koda, ali nisu estetični vizuelno. 
+- **Prilagodbe:** Kod sam minimalno prilagodila svojim mogućnostima razumijevanja.
 
 **Primjer 2:**
-- **Prompt:** [Npr. "Implementiraj PATCH endpoint sa exclude_unset=True"]
-- **Kako je pomoglo:** [Opis]
-- **Prilagodbe:** [Opis]
+- **Prompt:** Imam grešku "500 Internal Server Error" u FastAPI aplikaciji nakon što sam obrisala jedno polje (price) iz koda. Šta predstavlja ta greška i kako da je ispravim?
+- **Kako je pomoglo:** AI mi je objasnio da SQLite baza zadržava početnu strukturu iako sam promijenila kod. Rekao mi je da moram ili vratiti polje u model ili obrisati .db file kako bi se tabela ponovo kreirala sa ispravnim poljima. 
+- **Prilagodbe:** Odlučila sam se za povratak polja price, ali sam naučila šta se desi ako mijenjam kod nakon prvobitnog formiranja baze.
 
 ## Napomene
 
-[Dodatne napomene specifične za vašu implementaciju]
+**ZADATAK 1 - student B:**
+- U klasu SongCreate su dodani validatori za prazan unos title-a (naslova pjesme) i artist-a (izvođača), kao i validator za unos negativnog broja na duration (trajanje pjesme).  
+- ukoliko su prekršena pravila validatora, error koji vraća je: 422	Error: Unprocessable Content, kao i ispis odgovarajućih poruka.
+
+**ZADATAK 2 - student B:**
+- U file-u routes_b.py sam dodala GET endpoint koji vrši računanje prosjeka duration(trajanja) svih pjesama. Dakle, vraća prosjek trajanja svih pjesama.
